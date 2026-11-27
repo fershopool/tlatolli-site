@@ -4,6 +4,9 @@ export const fecha = (iso) => new Date(`${iso}T12:00:00`).toLocaleDateString('es
 const pad = (n) => String(n).padStart(2, '0');
 const img = (c, sizes, eager = false) => `<img src="./frontend/src/assets/cases/${c.imagen}-785.webp" srcset="./frontend/src/assets/cases/${c.imagen}-480.webp 480w, ./frontend/src/assets/cases/${c.imagen}-785.webp 785w" sizes="${sizes}" width="785" height="971" alt="${esc(c.alt)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
 
+// Tarjetas: captura apaisada 16:10 (<slug>-card-*); la página del caso usa la vertical.
+const cardImg = (c) => { const base = `./frontend/src/assets/cases/${c.imagen.replace(/-hero$/, '-card')}`; return `<img src="${base}-960.webp" srcset="${base}-480.webp 480w, ${base}-960.webp 960w" sizes="(min-width: 1001px) 380px, (min-width: 641px) 45vw, 92vw" width="960" height="600" alt="${esc(c.alt)}" loading="lazy" decoding="async">`; };
+
 export function renderServicios(servicios) {
   return `<ul class="s-servicios__grid">${servicios.map((s, i) => `
     <li><article class="svc" id="servicio-${s.id}">
@@ -27,7 +30,7 @@ export const serviciosJson = (servicios) => `<script type="application/json" id=
 export function renderCasosCards({ estado, casos }) {
   return `<ul class="s-casos__grid">${casos.map((c) => `
     <li><article class="caso-card">
-      ${c.imagen ? `<div class="caso-card__media">${img(c, '(min-width: 1024px) 380px, (min-width: 640px) 45vw, 92vw')}</div>` : ''}
+      ${c.imagen ? `<div class="caso-card__media">${cardImg(c)}</div>` : ''}
       <div class="caso-card__body">
         <p class="caso-card__status"><span aria-hidden="true"></span>${esc(c.estado ?? estado)}</p>
         <p class="caso-card__type">${esc(c.tipo)}</p>
@@ -55,7 +58,6 @@ export function casoHead({ caso: c, casos }) {
       </dl>
       ${c.url ? `<div class="s-caso__actions">
         <a class="btn btn--primary" href="${esc(c.url)}" target="_blank" rel="noopener noreferrer" data-track="caso_sitio" data-track-label="${c.slug}">Abrir el sitio <span aria-hidden="true">↗</span></a>
-        <button class="btn btn--ghost" type="button" data-live-open data-url="${esc(c.url)}" data-name="${esc(c.name)}">Verlo aquí <span aria-hidden="true">▶</span></button>
       </div>` : ''}
     </div>
     ${c.imagen ? `<figure class="s-caso__media">${img(c, '(min-width: 900px) 440px, 90vw', true)}</figure>` : ''}

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://fershopool.github.io/tlatolli-site/sitemap.xml
+Sitemap: https://tlatolli.ollin.digital/sitemap.xml

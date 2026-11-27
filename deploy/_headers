@@ -1,0 +1,18 @@
+# Cloudflare Pages: va en la RAIZ del paquete publicado (lo copia deploy/stage.sh).
+# CSP sin 'unsafe-inline': el sitio no tiene scripts ni estilos en linea. Los bloques JSON/JSON-LD no se ejecutan.
+/*
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()
+  Cross-Origin-Opener-Policy: same-origin
+  X-Frame-Options: DENY
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src 'none'; form-action 'none'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'; upgrade-insecure-requests
+  # STAGING: quitar la linea siguiente al lanzar (antes: aviso de privacidad con responsable, domicilio y correo).
+  X-Robots-Tag: noindex, nofollow
+
+/dist/*
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+
+/frontend/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800

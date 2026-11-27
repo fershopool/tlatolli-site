@@ -1,13 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://fershopool.github.io/tlatolli-site/</loc></url>
-  <url><loc>https://fershopool.github.io/tlatolli-site/ecosistema.html</loc></url>
-  <url><loc>https://fershopool.github.io/tlatolli-site/nosotros.html</loc></url>
-  <url><loc>https://fershopool.github.io/tlatolli-site/privacidad.html</loc></url>
-  <url><loc>https://fershopool.github.io/tlatolli-site/caso-kooben.html</loc></url>
-  <url><loc>https://fershopool.github.io/tlatolli-site/caso-clinica-san-pedro.html</loc></url>
-  <url><loc>https://fershopool.github.io/tlatolli-site/caso-ollin.html</loc></url>
-  <url><loc>https://fershopool.github.io/tlatolli-site/caso-upiicsa-calpulli.html</loc></url>
-  <url><loc>https://fershopool.github.io/tlatolli-site/caso-cuicoyan.html</loc></url>
-  <url><loc>https://fershopool.github.io/tlatolli-site/caso-quetzalito.html</loc></url>
+  <url><loc>https://tlatolli.ollin.digital/</loc></url>
+  <url><loc>https://tlatolli.ollin.digital/ecosistema.html</loc></url>
+  <url><loc>https://tlatolli.ollin.digital/nosotros.html</loc></url>
+  <url><loc>https://tlatolli.ollin.digital/privacidad.html</loc></url>
+  <url><loc>https://tlatolli.ollin.digital/caso-ollin.html</loc></url>
+  <url><loc>https://tlatolli.ollin.digital/caso-quetzalito.html</loc></url>
+  <url><loc>https://tlatolli.ollin.digital/caso-tlamatini.html</loc></url>
 </urlset>
