@@ -35,8 +35,11 @@ export function renderCasosCards({ estado, casos }) {
         <p class="caso-card__status"><span aria-hidden="true"></span>${esc(c.estado ?? estado)}</p>
         <p class="caso-card__type">${esc(c.tipo)}</p>
         <h3><a href="caso-${c.slug}.html" data-track="caso_abrir" data-track-label="${c.slug}">${esc(c.name)}</a></h3>
-        <p>${esc(c.resumen)}</p>
-        <p class="caso-card__date">Última mejora: <time datetime="${c.ultima}">${fecha(c.ultima)}</time></p>
+        <p class="caso-card__sum">${esc(c.resumen)}</p>
+        <div class="caso-card__foot">
+          <p class="caso-card__date">Última mejora: <time datetime="${c.ultima}">${fecha(c.ultima)}</time></p>
+          <span class="caso-card__go" aria-hidden="true">→</span>
+        </div>
       </div>
     </article></li>`).join('')}
     <li class="caso-card caso-card--next"><p class="caso-card__type">¿Sigue tu negocio?</p><h3>Cuéntanos qué quieres lograr.</h3><a class="btn btn--primary" href="#diagnostico" data-track="cta_diagnostico" data-track-label="casos">Agenda tu diagnóstico</a></li>

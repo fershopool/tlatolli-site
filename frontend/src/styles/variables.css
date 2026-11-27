@@ -13,7 +13,7 @@
   --dark-line: rgba(247, 245, 239, .2);
   --shadow: 0 24px 70px rgba(29, 37, 33, .13);
   --sans: 'DM Sans', 'Helvetica Neue', Arial, sans-serif;
-  --serif: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+  --serif: 'Cinzel', Georgia, 'Times New Roman', serif;
   --display: var(--serif);
   --mono: 'DM Mono', 'SFMono-Regular', Consolas, monospace;
   --container: 1180px;

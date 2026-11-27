@@ -15,11 +15,11 @@ a, button, input, textarea, select { -webkit-tap-highlight-color: transparent; }
 .site-shell { overflow: clip; }
 
 /* Titulares editoriales (serif) y texto de lectura (sans) */
-h1, h2, h3 { font-family: var(--serif); font-weight: 400; letter-spacing: -.01em; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 600; letter-spacing: .005em; }
 h1 { font-size: clamp(3rem, 7vw, 6.4rem); line-height: .98; }
 h2 { font-size: clamp(2.3rem, 4.8vw, 4.3rem); line-height: 1.02; }
 h3 { font-size: clamp(1.5rem, 2.2vw, 2rem); line-height: 1.1; }
-h2 em, h1 em { font-style: italic; color: var(--olive-ink); }
+h2 em, h1 em { font-style: normal; color: var(--olive-ink); }
 .section--dark h2 em, .section--ink h2 em, .section--dark h1 em, .section--ink h1 em { color: var(--copper-light); }
 
 /* Fondos: solo marfil, bosque y tinta. El terracota se reserva a las llamadas a la acción. */

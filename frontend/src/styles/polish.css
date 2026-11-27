@@ -30,8 +30,8 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 70; pointer-event
 .greca { position: relative; z-index: 3; height: 12px; margin: -6px 0; background: var(--copper); -webkit-mask: var(--greca) repeat-x center / 24px 12px; mask: var(--greca) repeat-x center / 24px 12px; pointer-events: none; }
 
 /* Titulares: el serif ya viene de global.css; aquí se fuerza sobre los estilos heredados de los simuladores */
-.section :is(h1, h2, h3) { font-family: var(--serif) !important; font-weight: 400 !important; letter-spacing: -.01em !important; text-wrap: balance; }
-.section :is(h1, h2) em { font-family: var(--serif); font-style: italic; font-weight: 400; background: none; -webkit-text-fill-color: currentColor; }
+.section :is(h1, h2, h3) { font-family: var(--serif) !important; font-weight: 600 !important; letter-spacing: .005em !important; line-height: 1.1 !important; text-wrap: balance; }
+.section :is(h1, h2) em { font-family: var(--serif); font-style: normal; font-weight: 700; background: none; -webkit-text-fill-color: currentColor; }
 .section--ivory :is(h1, h2) em, .section--paper :is(h1, h2) em { color: var(--olive-ink); }
 .section--dark :is(h1, h2) em, .section--ink :is(h1, h2) em { color: var(--copper-light); }
 .section [class$="__eyebrow"]::before, .section .eyebrow::before { content: ""; display: inline-block; width: 26px; height: 1px; margin-right: 10px; vertical-align: middle; background: currentColor; opacity: .7; }
