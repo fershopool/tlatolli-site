@@ -134,6 +134,82 @@
           "Sitio público publicado en tlamatini.tlatolli.ollin.digital."
         ]
       ]
+    },
+    {
+      "slug": "jujupa",
+      "name": "TRÍO JUJUPA",
+      "tipo": "Sitio web de agrupación musical",
+      "imagen": "jujupa-hero",
+      "alt": "Vista del sitio del Trío Jujupa, trío huasteco de la Ciudad de México",
+      "resumen": "Son huasteco y huapango desde la Ciudad de México: el trío, la historia de su nombre, su música y su repertorio en un solo lugar.",
+      "url": "https://triojujupa.tlatolli.ollin.digital/",
+      "servicios": [
+        "Diseño web: desde cero o rediseño"
+      ],
+      "problema": "El trío necesitaba un lugar propio donde presentarse, que se pudiera escuchar su música y fuera fácil contratarlos.",
+      "hecho": [
+        "Presentación de los tres integrantes y sus instrumentos.",
+        "Historia del nombre «Jujupa».",
+        "Música y videos con enlaces a Spotify y YouTube.",
+        "Repertorio ordenado por género y acceso directo para contactarlos."
+      ],
+      "hoy": [
+        [
+          "Sitio del trío",
+          "publicado"
+        ],
+        [
+          "Música, videos y repertorio",
+          "publicado"
+        ]
+      ],
+      "ultima": "2026-12-03",
+      "bitacora": [
+        [
+          "2026-12-03",
+          "Sitio publicado en triojujupa.tlatolli.ollin.digital."
+        ]
+      ]
+    },
+    {
+      "slug": "letart",
+      "name": "LETART",
+      "tipo": "Galería y portafolio artístico",
+      "imagen": "letart-hero",
+      "alt": "Vista del portafolio artístico de Camila Pérez, @letart.arlet",
+      "resumen": "El portafolio de Camila Pérez, @letart.arlet: sus obras recorridas como salas de un museo, de óleos y mascotas a arte digital y textiles.",
+      "url": "https://letart.arlet.tlatolli.ollin.digital/",
+      "servicios": [
+        "Diseño web: desde cero o rediseño"
+      ],
+      "problema": "Camila tenía obra en varias técnicas y necesitaba una galería propia donde mostrarla con orden y recibir encargos.",
+      "hecho": [
+        "Recorrido por salas temáticas con técnica y medidas de cada obra.",
+        "Sección de encargos para retratos de mascotas.",
+        "Panel para administrar obras y categorías.",
+        "Diseño adaptado a pantallas de distintos tamaños."
+      ],
+      "hoy": [
+        [
+          "Galería por salas",
+          "publicado"
+        ],
+        [
+          "Encargos",
+          "publicado"
+        ],
+        [
+          "Obra nueva",
+          "en evolución"
+        ]
+      ],
+      "ultima": "2026-12-03",
+      "bitacora": [
+        [
+          "2026-12-03",
+          "Galería publicada en letart.arlet.tlatolli.ollin.digital."
+        ]
+      ]
     }
   ]
 }
