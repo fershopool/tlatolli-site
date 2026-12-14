@@ -196,7 +196,8 @@
     const render = () => {
       let text = tpl.replace(/\[\[(.*?)\]\]/g, (_, seg) => [...seg.matchAll(/\{(\w+)\}/g)].every((m) => value(m[1])) ? fill(seg, '') : '');
       text = fill(text, '…').replace(/…\./g, '…').replace(/\s{2,}/g, ' ').trim();
-      if (out) out.textContent = text;
+      const any = $$('input', form).some((e) => (e.type === 'radio' || e.type === 'checkbox') ? e.checked : e.value.trim());
+      if (out) { out.textContent = any ? text : 'Tu mensaje se va armando aquí con cada respuesta.'; out.classList.toggle('is-empty', !any); }
       // etiquetas y temperatura del cliente
       const on = $$('input:checked', form);
       const heat = on.reduce((a, e) => a + (+e.dataset.heat || 0), 0);
@@ -256,9 +257,10 @@
       render();
       const t = e.target;
       // con la fecha elegida, marca cuánto falta
-      if (t.name === 'fecha' && t.value) pickMonths(form, t.value);
+      if (t.name === 'fecha' && t.value) { pickMonths(form, t.value); render(); }
+      if (t.hasAttribute('data-nodate') && t.checked) { $$('input[name="fecha"]', form).forEach((f) => { f.value = ''; }); render(); }
       const step = t.closest('.q-step');
-      if (t.type === 'radio' && step && !step.hasAttribute('data-final') && +step.dataset.step === idx) {
+      if (t.type === 'radio' && step && !step.hasAttribute('data-final') && !step.hasAttribute('data-noauto') && +step.dataset.step === idx) {
         clearTimeout(timer);
         timer = setTimeout(go, 380);
       }
@@ -266,7 +268,7 @@
     form.addEventListener('input', render);
     show(0, false);
     return { form, set: (name, val) => {
-      const el = $$(`input[name="${name}"]`, form).find((e) => e.value === val);
+      const el = $$(`input[name="${name}"]`, form).find((e) => e.value === val || e.nextElementSibling?.querySelector('b')?.textContent === val);
       if (el) { el.checked = true; render(); }
       return el;
     }, show, at: () => idx, render };
@@ -340,4 +342,26 @@
     }, { passive: true });
     mark(0);
   });
+})();
+
+/* Ronda 4, auditoría: banner a su altura real, fechas desde hoy y barra inferior que no tapa formularios */
+(() => {
+  const b = document.querySelector('.tl-banner');
+  const setH = () => b && document.documentElement.style.setProperty('--banner-h', b.offsetHeight + 'px');
+  setH();
+  if (b && 'ResizeObserver' in window) new ResizeObserver(setH).observe(b);
+  addEventListener('load', setH);
+  const d = new Date();
+  const today = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  document.querySelectorAll('input[type="date"]').forEach((i) => { i.min = today; });
+  const dock = document.querySelector('.dock');
+  const zones = [...document.querySelectorAll('.quiz-sec, #pedido, #reserva, .builder')];
+  if (dock && zones.length && 'IntersectionObserver' in window) {
+    const live = new Set();
+    const io = new IntersectionObserver((es) => {
+      es.forEach((e) => { if (e.isIntersecting) live.add(e.target); else live.delete(e.target); });
+      document.body.classList.toggle('dock-off', live.size > 0);
+    }, { rootMargin: '-15% 0px -15% 0px' });
+    zones.forEach((z) => io.observe(z));
+  }
 })();
