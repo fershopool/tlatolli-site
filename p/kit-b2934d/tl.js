@@ -86,7 +86,7 @@
         if (k.endsWith('fecha') && v) v = new Date(v + 'T12:00').toLocaleDateString('es-MX', { weekday: 'long', day: 'numeric', month: 'long' });
         text = text.replaceAll('{' + k + '}', v || '…');
       });
-      out.textContent = text;
+      out.textContent = text.replace(/…\./g, '…');
       $$('output[data-for]', form).forEach((o) => { o.textContent = form.elements[o.dataset.for].value + (o.dataset.suffix || ''); });
     };
     form.addEventListener('input', render);
