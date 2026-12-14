@@ -489,3 +489,5 @@ body.dock-off .dock { transform: translateY(140%); opacity: 0; pointer-events: n
 .bubble.is-empty { opacity: .7; font-style: italic; }
 .q-opts:not(.q-opts--sm):not(.q-opts--sw) > .q-opt:last-child:nth-child(odd) { grid-column: 1 / -1; }
 @media (max-width: 859px) { .quiz-sec { padding-bottom: 96px; } }
+.hero--scene .hero-scene { filter: brightness(.8); }
+.hero--scene p, .hero--scene .eyebrow { text-shadow: 0 2px 14px rgba(0,0,0,.75); }
