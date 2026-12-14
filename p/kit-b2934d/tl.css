@@ -478,3 +478,7 @@ h3 { font-family: var(--display); font-weight: 700; letter-spacing: -0.01em; fon
   .q-step, .q-done, .hero-scene svg, .tour-scene { animation: none !important; transition: none !important; }
   .tour-slide figcaption > * { opacity: 1; transform: none; transition: none; }
 }
+.quiz .pv { box-shadow: none; border: 1px solid var(--line); }
+.quiz .pv svg { max-height: 230px; width: 100%; object-fit: cover; }
+@media (min-width: 920px) { .quiz .pv svg { max-height: 300px; } }
+.pv-sofa { background: #f2e9de; } .quiz .pv svg { height: 230px; } @media (min-width: 920px) { .quiz .pv svg { height: 300px; } }
