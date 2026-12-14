@@ -254,13 +254,13 @@ h3 { font-family: var(--display); font-weight: 700; letter-spacing: -0.01em; fon
 .q-bar { height: 6px; border-radius: 99px; background: var(--surface-2); overflow: hidden; }
 .q-bar i { display: block; height: 100%; width: 0; border-radius: inherit; background: linear-gradient(90deg, var(--accent), var(--accent-2)); transition: width .5s cubic-bezier(.2,.8,.2,1); }
 .q-step { border: 0; margin: 0; padding: 0; min-width: 0; animation: qIn .45s cubic-bezier(.2,.8,.2,1); }
-.q-step[hidden], .q-done[hidden], .q-nav[hidden] { display: none !important; }
+.q-step[hidden], .q-done[hidden], .q-nav[hidden], .q-nav .btn[hidden], .q-recs .btn-add[hidden] { display: none !important; }
 .q-q { font-family: var(--display); font-weight: var(--display-weight, 700); letter-spacing: var(--display-track); font-size: clamp(24px, 4.4vw, 32px); line-height: 1.1; margin: 0 0 6px; padding: 0; outline: none; text-wrap: balance; }
 .q-hint { margin: 0 0 14px; color: var(--muted); font-size: 15px; }
 .q-opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 14px; }
 .q-opts--sm { grid-template-columns: 1fr; margin-top: 0; }
 .q-opt { position: relative; display: block; cursor: pointer; }
-.q-opt input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.q-opt input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; z-index: 2; width: 100%; height: 100%; }
 .q-card { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; height: 100%; min-height: 64px; padding: 14px 15px; border-radius: 16px; border: 1.5px solid var(--line); background: var(--surface); transition: transform .2s, border-color .2s, box-shadow .2s, background .2s; }
 .q-opts--sm .q-card { flex-direction: row; align-items: center; min-height: 52px; }
 .q-card i { width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; background: color-mix(in srgb, var(--accent) 9%, var(--surface)); color: var(--accent); font-style: normal; transition: background .2s, color .2s; }
