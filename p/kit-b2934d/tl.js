@@ -95,6 +95,59 @@
     render();
   });
 
+  // Pedido a casa: arma el pedido y el mensaje de WhatsApp
+  const order = $('[data-order]');
+  if (order) {
+    const items = new Map();
+    const out = document.getElementById(order.dataset.order);
+    const list = $('#order-list', order);
+    const sugWrap = $('.suggest', order);
+    const sug = $('#order-suggest', order);
+    const sugList = JSON.parse(order.dataset.suggest || '[]');
+    const colWrap = $('#f-col-wrap', order);
+    const pill = $('.cart-pill');
+    const count = $('#cart-count');
+    const esc = (t) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    const render = () => {
+      const data = new FormData(order);
+      const n = [...items.values()].reduce((a, b) => a + b, 0);
+      list.innerHTML = items.size
+        ? [...items].map(([name, q]) => `<li><span>${esc(name)}</span><span class="qty"><button type="button" data-q="-1" data-n="${esc(name)}" aria-label="Quitar uno">−</button><b>${q}</b><button type="button" data-q="1" data-n="${esc(name)}" aria-label="Agregar uno">+</button></span></li>`).join('')
+        : '<li class="muted">Agrega platillos desde el menú con <b>+ Agregar</b>.</li>';
+      const left = sugList.filter((x) => !items.has(x));
+      sugWrap.hidden = !items.size || !left.length;
+      sug.innerHTML = left.map((x) => `<span class="opt"><button type="button" data-sug="${esc(x)}">+ ${esc(x)}</button></span>`).join('');
+      const domicilio = data.get('entrega') === 'A domicilio';
+      colWrap.hidden = !domicilio;
+      const lines = items.size ? [...items].map(([name, q]) => `• ${q} ${name}`).join('\n') : '• …';
+      let text = `Hola, ${order.dataset.business}. Quiero pedir:\n${lines}\n`;
+      text += domicilio ? `Entrega: a domicilio en ${data.get('colonia') || '…'}.\n` : 'Entrega: paso a recoger.\n';
+      if (data.get('notas')) text += `Notas: ${data.get('notas')}.\n`;
+      text += `Soy ${data.get('nombre') || '…'}.`;
+      out.textContent = text.replace(/\.\./g, '.').replace(/…\./g, '…');
+      if (pill) { pill.hidden = !n; count.textContent = n; }
+      $$('[data-add]').forEach((b) => b.classList.toggle('added', items.has(b.dataset.add)));
+    };
+    const add = (name, d = 1) => {
+      const q = (items.get(name) || 0) + d;
+      if (q > 0) items.set(name, q); else items.delete(name);
+      render();
+    };
+    $$('[data-add]').forEach((b) => b.addEventListener('click', () => { add(b.dataset.add); say(`${b.dataset.add} va en tu pedido.`); }));
+    const cur = $('[data-add-current]');
+    if (cur) cur.addEventListener('click', () => { const t = $('#visor-titulo').textContent; add(t); say(`${t} va en tu pedido.`); });
+    order.addEventListener('click', (e) => {
+      const q = e.target.closest('[data-q]');
+      if (q) add(q.dataset.n, Number(q.dataset.q));
+      const s = e.target.closest('[data-sug]');
+      if (s) add(s.dataset.sug);
+    });
+    order.addEventListener('input', render);
+    order.addEventListener('change', render);
+    order.addEventListener('submit', (e) => e.preventDefault());
+    render();
+  }
+
   // Aparición suave
   const els = $$('.reveal');
   if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
